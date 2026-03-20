@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Links de Trabalho | Dashboard</title>
+    <style>
+        :root {
+            --bg-color: #f0f2f5;
+            --card-bg: #ffffff;
+            --primary-dev: #2563eb;
+            --primary-homol: #16a34a;
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --border-radius: 12px;
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .wrapper {
+            width: 100%;
+            max-width: 900px;
+        }
+
+        /* --- Header & Toggle --- */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding: 0 10px;
+        }
+
+        h1 { font-size: 1.5rem; font-weight: 700; margin: 0; }
+
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            background: #e5e7eb;
+            padding: 4px;
+            border-radius: 50px;
+            position: relative;
+            cursor: pointer;
+            width: 160px;
+            height: 38px;
+            user-select: none;
+        }
+
+        .toggle-container span {
+            flex: 1;
+            text-align: center;
+            z-index: 1;
+            font-size: 12px;
+            font-weight: 800;
+            color: var(--text-muted);
+            transition: var(--transition);
+        }
+
+        .active-text { color: white !important; }
+
+        .slider {
+            position: absolute;
+            width: 76px;
+            height: 30px;
+            background: var(--primary-dev);
+            border-radius: 50px;
+            transition: var(--transition);
+            left: 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        /* Estado Homologação */
+        .toggle-container.homol .slider {
+            left: 80px;
+            background: var(--primary-homol);
+        }
+
+        /* --- Grid e Cards --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 24px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .card h2 {
+            margin: 0 0 20px 0;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-main);
+            border-bottom: 2px solid var(--bg-color);
+            padding-bottom: 10px;
+        }
+
+        .link-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .link-item {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 500;
+            font-size: 14px;
+            padding: 10px 14px;
+            background: #f9fafb;
+            border-radius: 8px;
+            border: 1px solid transparent;
+            transition: var(--transition);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .link-item:hover {
+            border-color: #d1d5db;
+            background: #fff;
+            transform: translateX(5px);
+            color: var(--primary-dev);
+        }
+
+        .homol-mode .link-item:hover {
+            color: var(--primary-homol);
+        }
+
+        .badge {
+            font-size: 10px;
+            background: #eee;
+            padding: 2px 6px;
+            border-radius: 4px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body id="mainBody">
+
+    <div class="wrapper">
+        <header>
+            <h1>Links de Trabalho</h1>
+            
+            <div class="toggle-container" id="envToggle" onclick="changeEnv()">
+                <div class="slider"></div>
+                <span id="labelDev" class="active-text">DEV</span>
+                <span id="labelHomol">HOMOL</span>
+            </div>
+        </header>
+
+        <div class="grid">
+            <section class="card">
+                <h2>🔌 Swaggers da Aplicação</h2>
+                <div class="link-list">
+                    <a href="http://dev.api.exemplo1.com/swagger" id="swagger1" target="_blank" class="link-item">
+                        Swagger - API Principal <span class="badge" id="badgeS1">Dev</span>
+                    </a>
+                    <a href="http://dev.api.exemplo2.com/swagger" id="swagger2" target="_blank" class="link-item">
+                        Swagger - Auth Service <span class="badge" id="badgeS2">Dev</span>
+                    </a>
+                </div>
+            </section>
+
+            <section class="card">
+                <h2>🛠️ Links Úteis & Ferramentas</h2>
+                <div class="link-list">
+                    <a href="http://openshift.dev.empresa.com" id="openshiftLink" target="_blank" class="link-item" style="background: #fff4f4; border: 1px dashed #f87171;">
+                        Aro do OpenShift <span class="badge" id="badgeAro">Dev</span>
+                    </a>
+                    
+                    <a href="https://jira.suaempresa.com" target="_blank" class="link-item">Jira</a>
+                    <a href="https://confluence.suaempresa.com" target="_blank" class="link-item">Confluence</a>
+                    <a href="https://mobilecenter.suaempresa.com" target="_blank" class="link-item">Mobile Center</a>
+                    <a href="https://jwt.io" target="_blank" class="link-item">JWT.io</a>
+                    <a href="https://elastic.suaempresa.com" target="_blank" class="link-item">Elastic Stack</a>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        // Configuração dos links por ambiente
+        const linksData = {
+            dev: {
+                swagger1: "http://dev.api.exemplo1.com/swagger",
+                swagger2: "http://dev.api.exemplo2.com/swagger",
+                openshift: "http://openshift.dev.empresa.com",
+                label: "Dev"
+            },
+            homol: {
+                swagger1: "http://homol.api.exemplo1.com/swagger",
+                swagger2: "http://homol.api.exemplo2.com/swagger",
+                openshift: "http://openshift.homol.empresa.com",
+                label: "Homol"
+            }
+        };
+
+        function changeEnv() {
+            const toggle = document.getElementById('envToggle');
+            const body = document.getElementById('mainBody');
+            const isHomol = toggle.classList.toggle('homol');
+            
+            // Ajuste de classes visuais
+            body.classList.toggle('homol-mode');
+            document.getElementById('labelDev').classList.toggle('active-text');
+            document.getElementById('labelHomol').classList.toggle('active-text');
+
+            // Seleciona o set de dados
+            const data = isHomol ? linksData.homol : linksData.dev;
+
+            // Atualiza os links dinâmicos
+            document.getElementById('swagger1').href = data.swagger1;
+            document.getElementById('swagger2').href = data.swagger2;
+            document.getElementById('openshiftLink').href = data.openshift;
+
+            // Atualiza os badges visuais
+            const badges = ['badgeS1', 'badgeS2', 'badgeAro'];
+            badges.forEach(id => {
+                const el = document.getElementById(id);
+                el.innerText = data.label;
+                el.style.backgroundColor = isHomol ? '#dcfce7' : '#dbeafe';
+                el.style.color = isHomol ? '#166534' : '#1e40af';
+            });
+        }
+    </script>
+</body>
+</html>
