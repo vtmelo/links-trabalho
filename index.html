@@ -1,20 +1,38 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-<head>
+<html lang="pt-br" data-theme="dark"> <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Links de Trabalho | Vitor Melo</title>
     <style>
+        /* --- Variáveis de Cor (Dark Mode como Default) --- */
         :root {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-main: #e0e0e0;
+            --text-muted: #a0a0a0;
+            --primary-color: #4dabff;
+            --toggle-bg: #333;
+            --card-shadow: rgba(0,0,0,0.3);
+            --row-bg: #2d2d2d;
+            
+            --toggle-active-hom: #28a745;
+            --tag-dev-bg: #1e3a8a;
+            --tag-dev-text: #bfdbfe;
+            --tag-hom-bg: #064e3b;
+            --tag-hom-text: #d1fae5;
+        }
+
+        /* --- Variáveis para Light Mode --- */
+        [data-theme="light"] {
             --bg-color: #f4f7f9;
             --card-bg: #ffffff;
-            --primary-color: #0066ff;
-            --toggle-active: #28a745;
             --text-main: #333;
             --text-muted: #666;
-            --border-radius: 12px;
+            --primary-color: #0066ff;
+            --toggle-bg: #e0e0e0;
+            --card-shadow: rgba(0,0,0,0.05);
+            --row-bg: #f8fafc;
             
-            /* Cores das Tags */
             --tag-dev-bg: #dbeafe;
             --tag-dev-text: #1e40af;
             --tag-hom-bg: #dcfce7;
@@ -27,6 +45,7 @@
             color: var(--text-main);
             margin: 0;
             padding: 40px;
+            transition: background 0.3s, color 0.3s;
         }
 
         .container { max-width: 1000px; margin: 0 auto; }
@@ -38,13 +57,14 @@
             margin-bottom: 40px;
         }
 
+        .controls { display: flex; gap: 20px; }
         h1 { margin: 0; font-size: 1.8rem; }
 
-        /* --- Toggle Superior Direito --- */
-        .env-switch {
+        /* --- Toggles --- */
+        .custom-switch {
             display: flex;
             align-items: center;
-            background: #e0e0e0;
+            background: var(--toggle-bg);
             padding: 4px;
             border-radius: 50px;
             position: relative;
@@ -53,11 +73,11 @@
             user-select: none;
         }
 
-        .env-switch span {
+        .custom-switch span {
             flex: 1;
             text-align: center;
             z-index: 2;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: bold;
             color: var(--text-muted);
             transition: 0.3s;
@@ -74,14 +94,14 @@
             z-index: 1;
         }
 
-        .env-switch.homol .slider { 
-            left: 66px; 
-            background: var(--toggle-active); 
-        }
-        
         .active-label { color: white !important; }
 
-        /* --- Layout de Cards --- */
+        /* Ajustes de posição dos Sliders */
+        .env-switch.homol .slider { left: 66px; background: var(--toggle-active-hom); }
+        .theme-switch.light-active .slider { left: 4px; background: var(--primary-color); }
+        .theme-switch .slider { left: 66px; background: #6366f1; } /* Posição inicial no Dark */
+
+        /* --- Layout --- */
         .grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
@@ -91,9 +111,9 @@
         .card {
             background: var(--card-bg);
             padding: 24px;
-            border-radius: var(--border-radius);
-            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-            border: 1px solid #eef2f5;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px var(--card-shadow);
+            border: 1px solid var(--toggle-bg);
         }
 
         .card h2 {
@@ -105,60 +125,32 @@
             color: var(--primary-color);
         }
 
-        .link-group { display: flex; flex-direction: column; gap: 10px; }
-
         .link-row {
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            padding: 8px 12px;
+            padding: 10px 12px;
             border-radius: 8px;
-            background: #f8fafc;
+            background: var(--row-bg);
+            margin-bottom: 8px;
             transition: 0.2s;
         }
 
-        .link-row:hover {
-            background-color: #f0f7ff;
-            transform: translateX(5px);
-        }
+        .link-row:hover { transform: translateX(5px); filter: brightness(1.2); }
+        .link-row a { text-decoration: none; color: var(--text-main); font-weight: 500; flex-grow: 1; }
 
-        .link-row a {
-            text-decoration: none;
-            color: #444;
-            font-weight: 500;
-            flex-grow: 1;
-        }
-
-        /* --- Estilo das Tags (Badges) --- */
         .badge {
             font-size: 10px;
             padding: 3px 8px;
             border-radius: 6px;
-            margin-right: 10px;
+            margin-right: 12px;
             text-transform: uppercase;
             font-weight: 800;
-            letter-spacing: 0.5px;
         }
 
-        .badge-dev {
-            background-color: var(--tag-dev-bg);
-            color: var(--tag-dev-text);
-        }
+        .badge-dev { background-color: var(--tag-dev-bg); color: var(--tag-dev-text); }
+        .badge-hom { background-color: var(--tag-hom-bg); color: var(--tag-hom-text); }
 
-        .badge-hom {
-            background-color: var(--tag-hom-bg);
-            color: var(--tag-hom-text);
-        }
-
-        .btn-copy {
-            background: none;
-            border: none;
-            cursor: pointer;
-            opacity: 0.4;
-            transition: 0.2s;
-            font-size: 1.1rem;
-        }
-
+        .btn-copy { background: none; border: none; cursor: pointer; opacity: 0.5; color: var(--text-main); }
         .btn-copy:hover { opacity: 1; }
     </style>
 </head>
@@ -168,22 +160,30 @@
     <header>
         <h1>Links de Trabalho</h1>
         
-        <div class="env-switch" id="envToggle" onclick="toggleEnv()">
-            <div class="slider"></div>
-            <span id="label-dev" class="active-label">Dev</span>
-            <span id="label-hom">Hom</span>
+        <div class="controls">
+            <div class="custom-switch env-switch" id="envToggle" onclick="toggleEnv()">
+                <div class="slider"></div>
+                <span id="label-dev" class="active-label">Dev</span>
+                <span id="label-hom">Hom</span>
+            </div>
+
+            <div class="custom-switch theme-switch" id="themeToggle" onclick="toggleTheme()">
+                <div class="slider" id="themeSlider"></div>
+                <span id="label-light">Light</span>
+                <span id="label-dark" class="active-label">Dark</span>
+            </div>
         </div>
     </header>
 
     <div class="grid">
         <section class="card">
             <h2>Swaggers da Aplicação</h2>
-            <div id="swaggers-list" class="link-group"></div>
+            <div id="swaggers-list"></div>
         </section>
 
         <section class="card">
             <h2>Links Úteis do Projeto</h2>
-            <div id="uteis-list" class="link-group"></div>
+            <div id="uteis-list"></div>
         </section>
     </div>
 </div>
@@ -199,48 +199,52 @@
             { nome: "Jira", url: "https://jira.com", dinamico: false },
             { nome: "Confluence", url: "https://confluence.com", dinamico: false },
             { nome: "Mobile Center", url: "https://mobile.com", dinamico: false },
-            { nome: "JWT.io", url: "https://jwt.io", dinamico: false },
-            { nome: "Elastic", url: "https://elastic.com", dinamico: false }
+            { nome: "JWT.io", url: "https://jwt.io", dinamico: false }
         ]
     };
 
     let currentEnv = 'dev';
+    let isDarkMode = true;
 
     function render() {
         const badgeClass = currentEnv === 'dev' ? 'badge-dev' : 'badge-hom';
         const badgeLabel = currentEnv === 'dev' ? 'Dev' : 'Hom';
 
-        // Renderizar Swaggers
-        document.getElementById('swaggers-list').innerHTML = config.swaggers.map(s => `
-            <div class="link-row">
-                <span class="badge ${badgeClass}">${badgeLabel}</span>
-                <a href="${s[currentEnv]}" target="_blank">${s.nome}</a>
-                <button class="btn-copy" title="Copiar Link" onclick="copyText('${s[currentEnv]}')">📋</button>
-            </div>
-        `).join('');
-
-        // Renderizar Links Úteis
-        document.getElementById('uteis-list').innerHTML = config.uteis.map(u => {
-            const url = u.dinamico ? u[currentEnv] : u.url;
+        const renderLinks = (items) => items.map(u => {
+            const url = u.dinamico !== undefined ? (u.dinamico ? u[currentEnv] : u.url) : u[currentEnv];
+            const hasBadge = u.dinamico !== false;
             return `
                 <div class="link-row">
-                    ${u.dinamico ? `<span class="badge ${badgeClass}">${badgeLabel}</span>` : '<span style="width: 45px"></span>'}
+                    ${hasBadge ? `<span class="badge ${badgeClass}">${badgeLabel}</span>` : '<span style="width: 48px"></span>'}
                     <a href="${url}" target="_blank">${u.nome}</a>
-                    <button class="btn-copy" title="Copiar Link" onclick="copyText('${url}')">📋</button>
+                    <button class="btn-copy" onclick="copyText('${url}')">📋</button>
                 </div>
             `;
         }).join('');
+
+        document.getElementById('swaggers-list').innerHTML = renderLinks(config.swaggers);
+        document.getElementById('uteis-list').innerHTML = renderLinks(config.uteis);
     }
 
     function toggleEnv() {
         const toggle = document.getElementById('envToggle');
         toggle.classList.toggle('homol');
         currentEnv = toggle.classList.contains('homol') ? 'hom' : 'dev';
-        
         document.getElementById('label-dev').classList.toggle('active-label', currentEnv === 'dev');
         document.getElementById('label-hom').classList.toggle('active-label', currentEnv === 'hom');
-        
         render();
+    }
+
+    function toggleTheme() {
+        isDarkMode = !isDarkMode;
+        document.documentElement.setAttribute('data-theme', isDarkMode ? 'dark' : 'light');
+        
+        const slider = document.getElementById('themeSlider');
+        slider.style.left = isDarkMode ? '66px' : '4px';
+        slider.style.background = isDarkMode ? '#6366f1' : 'var(--primary-color)';
+
+        document.getElementById('label-light').classList.toggle('active-label', !isDarkMode);
+        document.getElementById('label-dark').classList.toggle('active-label', isDarkMode);
     }
 
     function copyText(text) {
